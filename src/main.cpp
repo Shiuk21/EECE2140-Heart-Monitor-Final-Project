@@ -39,7 +39,7 @@ int activitySet()
 }
 
 //Rachel's Function
-bool readingSet()
+bool readingPrompt()
 {
     string s; // CHANGED TO STRING SO THAT CIN DOESNT BUFFER TWO INPUTS
     cout << "Would you like to view your live heartrate reading? (y/n): ";
@@ -68,14 +68,9 @@ string activityIs(int a)
 }
 
 //Rachel's Function
-string readingIs(bool a, int age, int activity)
+string summaryIs(int age, int activity)
 {
-    if (a == true)
-        return "Your age is set to " + to_string(age) + " and you are currently " + activityIs(activity) + ".";
-    else
-    {
-        return "Returning to menu.";
-    }
+    return "Your age is set to " + to_string(age) + " and you are currently " + activityIs(activity) + ".";
 }
 
 //Everyone worked on main
@@ -100,7 +95,7 @@ int main()
     do 
     {
         cout << endl;
-        cout << "What would you like to do?" << endl << "Enter: 1 to set your age; 2 to choose an activity; 3 to read your heart rate; 0 to exit the program ";
+        cout << "What would you like to do?" << endl << "Enter: 1 to set your age; 2 to choose an activity; 3 to read your heart rate; 4 to display session summary; 0 to exit the program ";
         cin >> option;
         cout << endl;
 
@@ -135,26 +130,27 @@ int main()
                 }
 
                 //Asks user if they want to see a live reading, breaks if no 
-                reading = readingSet();
-                if (reading)
+                reading = readingPrompt(); //user chooses live reading or enter value. 
+                r.setReading(reading); //sets value to live_reading
+
+                //prints user age and activity before showing reading
+                cout << summaryIs(p.getAge(), a.getActivity());
+
+                //keep asking for input until it is valid (within range) and stores value in rate member (heartrate class)
+                while (!check.setRate(r.takeReading()))
                 {
-                    r.setReading(reading);
-                    cout << readingIs(r.getReading(), age, activity) << endl;
-                }
-                else
-                {
-                    r.setReading(reading);
-                    cout << readingIs(r.getReading(), age, activity) << endl;
-                    break;
+                    cout << "Invalid reading (out of valid heart rate range). Please try again." << endl;
                 }
 
-                check.setRate();
                 cout << "Your heart rate is " << check.getRate() << " beats per minute." << endl;
                 
                 if (check.isNormal(p.getAge(), activity))
                     cout << "Your heart rate seems normal." << endl;
                 else
                     cout << "Your heart doesn't seem normal. It might be worth going to a doctor to get checked." << endl;
+                break;
+            case 4:
+                check.displayHistory();
                 break;
             case 0:
                 break;
