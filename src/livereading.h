@@ -8,11 +8,12 @@
 #include <thread>
 #include <cstdlib>
 
+//Ella's Class
 /*
 Ages and heart rates:
-- toddler: 0-2 years, bpm: 98-104
-- child: 3-11 years, bpm: 80-118
-- adult: 12+ years, bpm: 60-100
+- toddler: 0-2 years, bpm: 98-104, changes due to activity
+- child: 3-11 years, bpm: 80-118, changes due to activity
+- adult: 12+ years, bpm: 60-100, changes due toi activity
 */
 
 //set age groups
@@ -20,29 +21,82 @@ std::string AgeGroup(int age)
 {
     if (age < 3)  
         return "toddler";
-    if (age < 12) 
+    else if (age < 12) 
         return "child";
-    return "adult";
+    else 
+        return "adult";
 }
 
 //low heart rates
-int LowRate(int age)
+int LowRate(int age, int activity)
 {
     if (age < 3)  
         return 98;
-    if (age < 12) 
-        return 80;
-    return 60;
+    else if (age < 12) 
+    {
+        if (activity == 2)
+            return 90;
+        else
+            return 80;
+    }
+    else if (age < 55)
+    {
+        if (activity == 0)
+            return 60;
+        else if (activity == 1)
+            return 70;
+        else 
+            return 85;
+    }
+    else 
+    {
+        if (activity == 0)
+            return 60;
+        else if (activity == 1)
+            return 70;
+        else
+            return 75;
+    }
 }
 
 //high heart rates
-int HighRate(int age)
+int HighRate(int age, int activity)
 {
     if (age < 3)  
-        return 104;
-    if (age < 12) 
-        return 118;
-    return 100;
+    {
+        if (activity == 0)
+            return 104;
+        else
+            return 140;
+
+    }
+    else if (age < 12) 
+    {
+        if (activity == 0)
+            return 118;
+        else if (activity == 1)
+            return 125;
+        else
+            return 160;
+    }
+    else if (age < 55)
+    {
+        if (activity == 0)
+            return 100;
+        else if (activity == 1)
+            return 140;
+        else 
+            return 190;
+    }
+    else 
+    {
+        if (activity == 0)
+            return 100;
+        else if (activity == 1)
+            return 112;
+        else
+            return 128;
+    }
 }
 
 //random bpm generator
@@ -65,19 +119,19 @@ int NextRates(int previous)
 }
 
 // checks if the heart rate is outside a healthy range, prints error if yes
-bool CheckHeartRate(int rate, int age)
+bool CheckHeartRate(int rate, int age, int activity)
 {
-    if (rate < LowRate(age))
+    if (rate < LowRate(age, activity))
     {
         std::cout << "  Warning! Your heart rate is very low! (" << rate << " bpm, normal heart rate for a "
-                  << AgeGroup(age) << " is " << LowRate(age) << "-" << HighRate(age)
+                  << AgeGroup(age) << " is " << LowRate(age, activity) << "-" << HighRate(age, activity)
                   << ")." << std::endl;
         return false;
     }
-    if (rate > HighRate(age))
+    if (rate > HighRate(age, activity))
     {
         std::cout << "  Warning! Your heart rate is too high! (" << rate << " bpm, normal heart rate for a "
-                  << AgeGroup(age) << " is " << LowRate(age) << "-" << HighRate(age)
+                  << AgeGroup(age) << " is " << LowRate(age, activity) << "-" << HighRate(age, activity)
                   << ")." << std::endl;
         return false;
     }
@@ -86,10 +140,10 @@ bool CheckHeartRate(int rate, int age)
 
 
 //prints 10 heart rates in 10 seconds, checking each one for if they are in range
-std::vector<int> LiveReading(int age)
+std::vector<int> LiveReading(int age, int activity)
 {
     std::vector<int> readings; //empty array { }
-    int rate = RandomRate(LowRate(age), HighRate(age)); //print first reading within the given normal range for age
+    int rate = RandomRate(LowRate(age, activity), HighRate(age, activity)); //print first reading within the given normal range for age
 
     for (int i = 1; i <= 10; i++)
     {
@@ -98,7 +152,7 @@ std::vector<int> LiveReading(int age)
 
         readings.push_back(rate); //push_back adds a new item into the vector making sure that the vector can get bigger/be added to
         std::cout << "[" << i << "/10] " << rate << " bpm" << std::endl;
-        CheckHeartRate(rate, age); //prints a warning if the bpm is too high or too low
+        CheckHeartRate(rate, age, activity); //prints a warning if the bpm is too high or too low
 
         if (i < 10)
             std::this_thread::sleep_for(std::chrono::seconds(1)); //wait 1 second between printing another reading

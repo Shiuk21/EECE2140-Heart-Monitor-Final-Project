@@ -23,9 +23,11 @@ int Reading::takeReading() const
 {
     int r;
     if (live_reading)
-        return 60 + rand() % 41; //simulate sensor if choose live reading
+        r = 60 + rand() % 41; //simulate sensor if choose live reading
     else
+    {
         cout << "What is your heartrate? "; //ask for input if wants to enter heartrate
         cin >> r;
-        return r;
+    }
+    return r;
 }

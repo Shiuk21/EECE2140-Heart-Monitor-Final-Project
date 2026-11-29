@@ -41,22 +41,30 @@ int activitySet()
     return a;
 }
 
-//Rachel's Function
-bool readingPrompt()
+int readingMenu()
 {
-    string s; // CHANGED TO STRING SO THAT CIN DOESNT BUFFER TWO INPUTS
-    cout << "Would you like to view your live heartrate reading? (y/n): ";
-    cin >> s;
-    if (s == "y")
-        return true;
-    else if (s == "n")
-        return false;
-    else
+    int choice = 0;
+    while (choice < 1 || choice > 3)
     {
-        cout << "Invalid input. Assuming no." << endl; //added a default case just in case the user inputs something other than y or n. - Michael
-        return false;
+        cout << "How would you like to read your heart rate?" << endl;
+        cout << "Enter 1: Input your own heart rate. Enter 2: Read one heart rate. Enter 3: Read your heart rate for 10 seconds. "; 
+        cin >> choice;
+        cout << endl;
+
+        if (!cin)
+        {
+            string badInput;
+            cin.clear();
+            cin >> badInput;
+            choice = 0;
+        }
+
+        if (choice < 1 || choice > 3)
+            cout << "Please enter a valid menu option." << endl;
     }
+    return choice;
 }
+
 
 //Ella's Function
 string activityIs(int a)
@@ -85,8 +93,6 @@ int main()
     int option;
     int age;
     int activity = 0;
-    int start = 0;
-    bool reading;
     bool ageCheck = false; // New variable that checks if user has input their age -Michael
 
     //Objects
@@ -97,60 +103,6 @@ int main()
 
     cout << "Welcome to the Heart Rate Monitor Program! Press enter to start.";
     cin.get();
-
-    //first ask user how they want to proceed
-    do
-    {
-        cout << endl;
-        cout << "Please choose one option: " << endl;
-        cout << "Enter 1: input your own heart rate. Enter 2: read one heart rate. Enter 3: read your heart rate for 10 seconds while at rest. ";
-        cin >> start;
-        cout << endl;
-
-        if (!cin) //bad input by user (not expected)
-        {
-            string BadInput;
-            cin.clear();
-            cin >> BadInput; //guard so that the loop doesn't run forever
-            start = 0;
-        }
-
-        if (start < 1 || start > 3)
-        {
-            cout << "Please enter 1, 2, or 3." << endl;
-            start = 0;
-        }
-    }
-    while (start == 0);
-
-    age = ageSet();
-    p.setAge(age);
-    ageCheck = true;
-    cout << "You have set your age to " << p.getAge() << endl << endl;
-
-    if (start == 1 || start == 2)
-    {
-        r.setReading(start == 2);
-
-        while (!check.setRate(r.takeReading()))
-        {
-            cout << "Invalid reading. Please try again." << endl;
-        }
-
-        cout << "Your heart rate is " << check.getRate() << " beats per minute." << endl;
-
-        if (check.isNormal(p.getAge(), activity))
-            cout << "Your heart rate is within the normal range." << endl;
-        else
-            cout << "Your heart rate is outside of the normal range. Please consult a professional." << endl;
-    }
-    else
-    {
-        vector<int> readings = LiveReading(age);
-
-        for (int i = 0; i < readings.size(); i++)
-            check.setRate(readings[i]);
-    }
 
     do 
     {
@@ -183,32 +135,44 @@ int main()
                 cout << "The activity that you are doing is set to " << activityIs(a.getActivity()) << endl;
                 break;
             case 3:
+            {
                 if (!ageCheck) // Checks if user has input their age before checking their heart rate.
                 {
                     cout << "Please input your age before checking your heart rate." << endl;
                     break;
                 }
 
-                //Asks user if they want to see a live reading, breaks if no 
-                reading = readingPrompt(); //user chooses live reading or enter value. 
-                r.setReading(reading); //sets value to live_reading
-
                 //prints user age and activity before showing reading
-                cout << summaryIs(p.getAge(), a.getActivity());
+                cout << summaryIs(p.getAge(), a.getActivity()) << endl;
 
-                //keep asking for input until it is valid (within range) and stores value in rate member (heartrate class)
-                while (!check.setRate(r.takeReading()))
+                int choice = readingMenu();
+
+                if (choice == 1 || choice == 2)
                 {
-                    cout << "Invalid reading (out of valid heart rate range). Please try again." << endl;
-                }
+                    r.setReading(choice == 2);
 
-                cout << "Your heart rate is " << check.getRate() << " beats per minute." << endl;
-                
-                if (check.isNormal(p.getAge(), activity))
-                    cout << "Your heart rate seems normal." << endl;
+                    while (!check.setRate(r.takeReading()))
+                    {
+                        cout <<"Invalid reading (out of valid heart rate range). Please try again." << endl;
+                    }
+
+                    cout << "Your heart rate is " << check.getRate() << " beats per minute." << endl;
+
+                    if (check.isNormal(p.getAge(), activity))
+                        cout << "Your heart rate seems normal." << endl;
+                    else
+                        cout << "Your heart rate doesn't seem normal. It might be worth going to a doctor to get checked." << endl;
+
+                }
                 else
-                    cout << "Your heart doesn't seem normal. It might be worth going to a doctor to get checked." << endl;
+                {
+                    vector<int> readings = LiveReading(p.getAge(), a.getActivity());
+
+                    for (size_t i = 0; i < readings.size(); i++)
+                        check.setRate(readings[i]);
+                }
                 break;
+            }
             case 4:
                 check.displayHistory();
                 break;
