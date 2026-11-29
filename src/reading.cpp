@@ -2,6 +2,7 @@
 #include "reading.h"
 #include <iostream>
 #include <cstdlib>
+#include <string>
 using namespace std;
 
 Reading::Reading() //constructor sets default value to 0
@@ -28,6 +29,15 @@ int Reading::takeReading() const
     {
         cout << "What is your heartrate? "; //ask for input if wants to enter heartrate
         cin >> r;
+
+        if (!cin)
+        {
+            string badInput;
+            cin.clear();
+            cin >> badInput;
+            return -1;
+
+        }
     }
     return r;
 }
