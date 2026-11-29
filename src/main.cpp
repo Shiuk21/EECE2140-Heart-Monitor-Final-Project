@@ -1,9 +1,12 @@
 #include <iostream>
 #include <string>
+#include <ctime>
+#include <vector>
 #include "person.h"
 #include "activity.h"
 #include "reading.h"
 #include "heartrate.h"
+#include "livereading.h"
 using namespace std;
 
 //Michael's Function
@@ -76,10 +79,13 @@ string summaryIs(int age, int activity)
 //Everyone worked on main
 int main()
 {
+    srand(time(0)); //for random bpm generator, generating seed
+
     //Variables
     int option;
     int age;
     int activity = 0;
+    int start = 0;
     bool reading;
     bool ageCheck = false; // New variable that checks if user has input their age -Michael
 
@@ -91,6 +97,60 @@ int main()
 
     cout << "Welcome to the Heart Rate Monitor Program! Press enter to start.";
     cin.get();
+
+    //first ask user how they want to proceed
+    do
+    {
+        cout << endl;
+        cout << "Please choose one option: " << endl;
+        cout << "Enter 1: input your own heart rate. Enter 2: read one heart rate. Enter 3: read your heart rate for 10 seconds while at rest. ";
+        cin >> start;
+        cout << endl;
+
+        if (!cin) //bad input by user (not expected)
+        {
+            string BadInput;
+            cin.clear();
+            cin >> BadInput; //guard so that the loop doesn't run forever
+            start = 0;
+        }
+
+        if (start < 1 || start > 3)
+        {
+            cout << "Please enter 1, 2, or 3." << endl;
+            start = 0;
+        }
+    }
+    while (start == 0);
+
+    age = ageSet();
+    p.setAge(age);
+    ageCheck = true;
+    cout << "You have set your age to " << p.getAge() << endl << endl;
+
+    if (start == 1 || start == 2)
+    {
+        r.setReading(start == 2);
+
+        while (!check.setRate(r.takeReading()))
+        {
+            cout << "Invalid reading. Please try again." << endl;
+        }
+
+        cout << "Your heart rate is " << check.getRate() << " beats per minute." << endl;
+
+        if (check.isNormal(p.getAge(), activity))
+            cout << "Your heart rate is within the normal range." << endl;
+        else
+            cout << "Your heart rate is outside of the normal range. Please consult a professional." << endl;
+    }
+    else
+    {
+        vector<int> readings = LiveReading(age);
+
+        for (int i = 0; i < readings.size(); i++)
+            check.setRate(readings[i]);
+    }
 
     do 
     {
