@@ -1,12 +1,22 @@
 #include "heartrate.h"
 #include <iostream>
-#include <cstdlib>
+#include <string>
 
-void heartrate::setRate()
+heartrate::heartrate() //added constructor so that rate isnt garbage value by default -rachel
 {
-    std::cout << "What is your heart rate? " << std::endl;
-    std::cin >> rate;
-    //rate = 75 + rand() % 51;  // random number from 50 to 100
+    rate = 0;
+}
+
+//r is generated in reading class and setrate just checks if user input is within range before 
+//setting the value to rate -rachel
+bool heartrate::setRate(int r)
+{
+    if (r < 30 || r > 240)
+        return false;
+    else
+        rate = r;
+        history.push_back(r); //puts valid recorded rates in vector -rachel
+        return true;
 }
 
 int heartrate::getRate() const
@@ -65,7 +75,7 @@ bool heartrate::isNormal(int age, int activity) const
         else                    
         { 
             low = 85;  
-            high = 170; 
+            high = 190; 
         }
     }
     else
@@ -88,4 +98,57 @@ bool heartrate::isNormal(int age, int activity) const
     }
 
     return rate >= low && rate <= high;
+}
+
+double heartrate::getAverage() const //finds average of readings recorded in session
+{
+    if (history.size() == 0)
+    {
+        return 0; //so that it doesnt divide by 0
+    }
+
+    int total = 0;
+    for (int i = 0; i < history.size(); i++)
+    {
+        total += history[i];
+    }
+    return static_cast<double>(total) / history.size();
+}
+
+int heartrate::getMin() const
+{
+    int min = history[0];
+    for (int i = 1; i < history.size(); i++)
+    {
+        if (history[i] < min)
+            min = history[i];
+    }
+    return min;
+}
+
+int heartrate::getMax() const
+{
+    int max = history[0];
+    for (int i = 1; i < history.size(); i++)
+    {
+        if (history[i] > max)
+            max = history[i];
+    }
+    return max;
+}
+
+void heartrate::displayHistory() const
+{
+    int readings_count = history.size();
+    std::cout << "You logged " << readings_count << " readings in this session: ";
+    for (int i = 0; i < readings_count; i++)
+    {
+        std::cout << history[i];
+        if (i < readings_count - 1)
+            std::cout << ", ";
+    }
+    std::cout << std::endl;
+
+    std::cout << "Maximum heart rate: " << std::to_string(getMax()) << std::endl;
+    std::cout << "Minimum heart rate: " << std::to_string(getMin()) << std::endl;
 }

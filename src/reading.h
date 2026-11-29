@@ -10,5 +10,6 @@ class Reading
         Reading();
         void setReading(bool a);
         bool getReading() const;
+        int takeReading() const;
 };
 #endif
