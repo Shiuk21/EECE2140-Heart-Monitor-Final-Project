@@ -14,9 +14,11 @@ bool heartrate::setRate(int r)
     if (r < 30 || r > 240)
         return false;
     else
+    {
         rate = r;
         history.push_back(r); //puts valid recorded rates in vector -rachel
         return true;
+    }
 }
 
 int heartrate::getRate() const
@@ -108,7 +110,7 @@ double heartrate::getAverage() const //finds average of readings recorded in ses
     }
 
     int total = 0;
-    for (int i = 0; i < history.size(); i++)
+    for (size_t i = 0; i < history.size(); i++)
     {
         total += history[i];
     }
@@ -118,7 +120,7 @@ double heartrate::getAverage() const //finds average of readings recorded in ses
 int heartrate::getMin() const
 {
     int min = history[0];
-    for (int i = 1; i < history.size(); i++)
+    for (size_t i = 1; i < history.size(); i++)
     {
         if (history[i] < min)
             min = history[i];
@@ -129,7 +131,7 @@ int heartrate::getMin() const
 int heartrate::getMax() const
 {
     int max = history[0];
-    for (int i = 1; i < history.size(); i++)
+    for (size_t i = 1; i < history.size(); i++)
     {
         if (history[i] > max)
             max = history[i];
@@ -139,6 +141,12 @@ int heartrate::getMax() const
 
 void heartrate::displayHistory() const
 {
+    if (history.empty())
+    {
+        std::cout << "No readings recorded yet." << std::endl;
+        return; //stops rest of function from running,, which returns an error
+    }
+
     int readings_count = history.size();
     std::cout << "You logged " << readings_count << " readings in this session: ";
     for (int i = 0; i < readings_count; i++)
