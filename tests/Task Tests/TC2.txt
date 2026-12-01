@@ -1,0 +1,1 @@
+T1 Set Age	-5	"Uh..I don’t know if you can not be born. Enter your real age." 	"Uh..I don’t know if you can not be born. Enter your real age." 	Pass	Rachel

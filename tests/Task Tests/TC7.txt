@@ -1,0 +1,1 @@
+T4 Session summary		None		Show all previous heart rates generated/input that session	Showed all previous heart rates generated/input that session		Pass		Michael
