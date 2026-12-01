@@ -1,0 +1,1 @@
+T3 Read heart rate	4	"Please enter valid menu option."	"Please enter valid menu option."	Pass		Michael
