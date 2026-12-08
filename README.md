@@ -1,6 +1,6 @@
 # Wearable Heart Rate Monitor
 
-A c++ menu-driven program that simulates heart rate readings and checks whether they're normal based on the user's inputted age and chosen activity. 
+A C++ menu-driven program that simulates heart rate readings and checks whether they're normal based on the user's age and activity level.
 
 ## Team 
 - Michael Morales
