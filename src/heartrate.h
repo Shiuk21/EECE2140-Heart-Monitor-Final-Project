@@ -1,7 +1,7 @@
 #ifndef HEARTRATE_H
 #define HEARTRATE_H
 #include <vector>
-
+ 
 class heartrate
 {
     private:
@@ -11,11 +11,12 @@ class heartrate
         heartrate();
         bool setRate(int r);
         int getRate() const;
+        int getCount() const;
         bool isNormal(int age, int activity) const;
         double getAverage() const;
         int getMin() const;
         int getMax() const;
         void displayHistory() const;
 };
-
+ 
 #endif
