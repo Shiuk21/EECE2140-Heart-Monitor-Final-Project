@@ -41,7 +41,7 @@ Your age must be set before reading your heart rate.
 ## Project Structure
 | File | Purpose |
 |------|---------|
-| `main..cpp` | Menu and program flow |
+| `main.cpp` | Menu and program flow |
 | `person.h/.cpp` | Store the user's age |
 | `activity.h/.cpp` | Store the user's activity level |
 | `reading.h/.cpp` | Takes a manual or simulated reading |
