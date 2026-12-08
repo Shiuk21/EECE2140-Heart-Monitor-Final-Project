@@ -38,7 +38,7 @@ bool heartrate::isNormal(int age, int activity) const
  
     if (age < 3)
     {
-        if (activity == 0)
+        if (activity == 1)
         { 
             low = 98;  
             high = 104; 
@@ -51,12 +51,12 @@ bool heartrate::isNormal(int age, int activity) const
     }
     else if (age < 12)
     {
-        if (activity == 0)      
+        if (activity == 1)      
         { 
             low = 80;  
             high = 118; 
         }
-        else if (activity == 1) 
+        else if (activity == 2) 
         { 
             low = 80;  
             high = 125; 
@@ -69,14 +69,14 @@ bool heartrate::isNormal(int age, int activity) const
     }
     else if (age < 55)
     {
-        if (activity == 0)      
+        if (activity == 1)      
         { 
             low = 60;  
             high = 100; 
         }
-        else if (activity == 1) 
+        else if (activity == 2) 
         { 
-            low = 75;  
+            low = 70;  
             high = 140; 
         }
         else                    
@@ -87,12 +87,12 @@ bool heartrate::isNormal(int age, int activity) const
     }
     else
     {
-        if (activity == 0)      
+        if (activity == 1)      
         { 
             low = 60;  
             high = 100; 
         }
-        else if (activity == 1) 
+        else if (activity == 2) 
         { 
             low = 70;  
             high = 112; 

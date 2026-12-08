@@ -9,7 +9,7 @@
 #include "livereading.h"
 using namespace std;
 
-const int MAX_READINGS = 15; //max number of heart rate readings allowed per session
+const int MAX_READINGS = 50; //max number of heart rate readings allowed per session
 
 //Michael's Function
 int ageSet()
@@ -32,13 +32,13 @@ int ageSet()
 int activitySet()
 {
     int a;
-    cout << "What activity are you doing? (0 = at rest, 1 = walking, 2 = working out): ";
+    cout << "What activity are you doing?\n1 - at rest\n2 - walking\n3 - working out\n";
     cin >> a;
     //Makes a default case if user chooses something else other than those numbers.
-    if (!cin || (a < 0 || a > 2))
+    if (!cin || (a < 1 || a > 3))
     {
-        cout << "Please choose a valid option. Defaulting to default." << endl;
-        a = 0;
+        cout << "Please choose a valid option. Defaulting to at rest." << endl;
+        a = 1;
     }
     return a;
 }
@@ -49,7 +49,7 @@ int readingMenu()
     while (choice < 1 || choice > 3)
     {
         cout << "How would you like to read your heart rate?" << endl;
-        cout << "Enter 1: Input your own heart rate. Enter 2: Read one heart rate. Enter 3: Read your heart rate for 10 seconds. "; 
+        cout << "1 - Input your own heart rate\n2 - Read one heart rate\n3 - Read your heart rate for 10 seconds\n"; 
         cin >> choice;
         cout << endl;
 
@@ -71,11 +71,11 @@ int readingMenu()
 //Ella's Function
 string activityIs(int a)
 {
-    if (a==0)
-        return "at rest";
     if (a==1)
-        return "walking";
+        return "at rest";
     if (a==2)
+        return "walking";
+    if (a==3)
         return "working out";
     return "unknown";
 }
@@ -94,7 +94,7 @@ int main()
     //Variables
     int option;
     int age;
-    int activity = 0;
+    int activity = 1;
     bool ageCheck = false; // New variable that checks if user has input their age -Michael
 
     //Objects
@@ -109,7 +109,7 @@ int main()
     do 
     {
         cout << endl;
-        cout << "What would you like to do?" << endl << "Enter: 1 to set your age; 2 to choose an activity; 3 to read your heart rate; 4 to display session summary; 0 to exit the program ";
+        cout << "What would you like to do?" << endl << "1 - to set your age\n2 - to choose an activity\n3 - to read your heart rate\n4 - to display session summary\n0 - to exit the program\n";
         cin >> option;
         cout << endl;
 
@@ -169,7 +169,13 @@ int main()
                 }
                 else
                 {
-                    int liveCount = (remaining < 10) ? remaining : 10; // only take as many readings as there is room for
+                    // only take as many readings as there is room for
+                    int liveCount;
+                    if (remaining < 10) 
+                        liveCount = remaining; 
+                    else 
+                        liveCount = 10;
+
                     if (liveCount < 10)
                         cout << "Only " << remaining << " reading(s) left in this session, so this will be shorter than 10 seconds." << endl;
 
