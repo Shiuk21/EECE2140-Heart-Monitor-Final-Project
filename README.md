@@ -10,7 +10,7 @@ A C++ menu-driven program that simulates heart rate readings and checks whether 
 ## Build Instructions 
 Requires a C++ compiler such as g++. 
 
-From the repository root run:
+From the repository root, run:
 ```
 g++ src/*.cpp -o heartmonitor
 ```
@@ -22,7 +22,7 @@ g++ src/*.cpp -o heartmonitor
 ## Features
 - Set your age and activity level (resting, walking, or working out)
 - Enter your own heart rate or generate a simulated reading
-- Run a 10-second live reading with warnings or abnormal values
+- Run a 10-second live reading with warnings for abnormal values
 - View a session summary of all readings, including the minimum and maximum
 
 ## Usage
@@ -42,8 +42,8 @@ Your age must be set before reading your heart rate.
 | File | Purpose |
 |------|---------|
 | `main.cpp` | Menu and program flow |
-| `person.h/.cpp` | Store the user's age |
-| `activity.h/.cpp` | Store the user's activity level |
+| `person.h/.cpp` | Stores the user's age |
+| `activity.h/.cpp` | Stores the user's activity level |
 | `reading.h/.cpp` | Takes a manual or simulated reading |
 | `heartrate.h/.cpp` | Validates readings, checks normal ranges, and stores session history |
 | `livereading.h` | Runs the 10-second live reading |
