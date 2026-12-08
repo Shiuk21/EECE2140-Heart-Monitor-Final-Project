@@ -9,6 +9,8 @@
 #include "livereading.h"
 using namespace std;
 
+const int MAX_READINGS = 15; //max number of heart rate readings allowed per session
+
 //Michael's Function
 int ageSet()
 {
@@ -146,6 +148,7 @@ int main()
                 cout << summaryIs(p.getAge(), a.getActivity()) << endl;
 
                 int choice = readingMenu();
+                int remaining = MAX_READINGS - check.getCount(); // how many more readings fit in the session
 
                 if (choice == 1 || choice == 2)
                 {
@@ -166,10 +169,22 @@ int main()
                 }
                 else
                 {
-                    vector<int> readings = LiveReading(p.getAge(), a.getActivity());
+                    int liveCount = (remaining < 10) ? remaining : 10; // only take as many readings as there is room for
+                    if (liveCount < 10)
+                        cout << "Only " << remaining << " reading(s) left in this session, so this will be shorter than 10 seconds." << endl;
+
+                    vector<int> readings = LiveReading(p.getAge(), a.getActivity(), liveCount);
 
                     for (size_t i = 0; i < readings.size(); i++)
                         check.setRate(readings[i]);
+                }
+
+                // end program when the reading limit is reached
+                if (check.getCount() >= MAX_READINGS) 
+                {
+                    cout << endl << "You've reached the maximum of " << MAX_READINGS << " readings for this session." << endl;
+                    check.displayHistory();
+                    option = 0; 
                 }
                 break;
             }
