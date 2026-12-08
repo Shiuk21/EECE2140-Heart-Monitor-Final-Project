@@ -49,7 +49,7 @@ int readingMenu()
     while (choice < 1 || choice > 3)
     {
         cout << "How would you like to read your heart rate?" << endl;
-        cout << "------------------------------\n1 - Input your own heart rate\n2 - Read one heart rate\n3 - Read your heart rate for 10 seconds\n------------------------------\n"; 
+        cout << "------------------------------------------\n1 - Input your own heart rate\n2 - Read one heart rate\n3 - Read your heart rate for 10 seconds\n------------------------------------------\n"; 
         cin >> choice;
         cout << endl;
 
