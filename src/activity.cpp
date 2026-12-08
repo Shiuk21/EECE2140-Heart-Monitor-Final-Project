@@ -3,7 +3,7 @@
 
 Activity::Activity()
 {
-    activity = 0; //set default to be at rest
+    activity = 1; //set default to be at rest
 }
 
 void Activity::setActivity(int a)

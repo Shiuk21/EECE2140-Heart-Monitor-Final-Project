@@ -34,25 +34,25 @@ int LowRate(int age, int activity)
         return 98;
     else if (age < 12) 
     {
-        if (activity == 2)
+        if (activity == 3)
             return 90;
         else
             return 80;
     }
     else if (age < 55)
     {
-        if (activity == 0)
+        if (activity == 1)
             return 60;
-        else if (activity == 1)
+        else if (activity == 2)
             return 70;
         else 
             return 85;
     }
     else 
     {
-        if (activity == 0)
+        if (activity == 1)
             return 60;
-        else if (activity == 1)
+        else if (activity == 2)
             return 70;
         else
             return 75;
@@ -64,7 +64,7 @@ int HighRate(int age, int activity)
 {
     if (age < 3)  
     {
-        if (activity == 0)
+        if (activity == 1)
             return 104;
         else
             return 140;
@@ -72,27 +72,27 @@ int HighRate(int age, int activity)
     }
     else if (age < 12) 
     {
-        if (activity == 0)
+        if (activity == 1)
             return 118;
-        else if (activity == 1)
+        else if (activity == 2)
             return 125;
         else
             return 160;
     }
     else if (age < 55)
     {
-        if (activity == 0)
+        if (activity == 1)
             return 100;
-        else if (activity == 1)
+        else if (activity == 2)
             return 140;
         else 
             return 190;
     }
     else 
     {
-        if (activity == 0)
+        if (activity == 1)
             return 100;
-        else if (activity == 1)
+        else if (activity == 2)
             return 112;
         else
             return 128;

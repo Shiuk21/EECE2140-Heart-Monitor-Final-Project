@@ -6,9 +6,9 @@ class Activity
 {
     private:
         int activity;
-        // 0 = at rest
-        // 1 = walking
-        // 2 = working out
+        // 1 = at rest
+        // 2 = walking
+        // 3 = working out
     public:
         Activity();
         void setActivity(int a);
