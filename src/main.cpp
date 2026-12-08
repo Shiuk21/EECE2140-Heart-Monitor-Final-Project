@@ -32,7 +32,7 @@ int ageSet()
 int activitySet()
 {
     int a;
-    cout << "What activity are you doing?\n1 - at rest\n2 - walking\n3 - working out\n";
+    cout << "What activity are you doing?\n------------------------------\n1 - at rest\n2 - walking\n3 - working out\n------------------------------\n";
     cin >> a;
     //Makes a default case if user chooses something else other than those numbers.
     if (!cin || (a < 1 || a > 3))
@@ -49,7 +49,7 @@ int readingMenu()
     while (choice < 1 || choice > 3)
     {
         cout << "How would you like to read your heart rate?" << endl;
-        cout << "1 - Input your own heart rate\n2 - Read one heart rate\n3 - Read your heart rate for 10 seconds\n"; 
+        cout << "------------------------------\n1 - Input your own heart rate\n2 - Read one heart rate\n3 - Read your heart rate for 10 seconds\n------------------------------\n"; 
         cin >> choice;
         cout << endl;
 
@@ -109,7 +109,7 @@ int main()
     do 
     {
         cout << endl;
-        cout << "What would you like to do?" << endl << "1 - to set your age\n2 - to choose an activity\n3 - to read your heart rate\n4 - to display session summary\n0 - to exit the program\n";
+        cout << "What would you like to do?" << endl << "------------------------------\n1 - to set your age\n2 - to choose an activity\n3 - to read your heart rate\n4 - to display session summary\n0 - to exit the program\n------------------------------\n";
         cin >> option;
         cout << endl;
 
