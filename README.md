@@ -18,3 +18,36 @@ g++ src/*.cpp -o heartmonitor
 ```
 ./heartmonitor
 ```
+
+## Features
+- Set your age and activity level (resting, walking, or working out)
+- Enter your own heart rate or generate a simulated reading
+- Run a 10-second live reading with warnings or abnormal values
+- View a session summary of all readings, including the minimum and maximum
+
+## Usage
+After starting the program, press Enter, then choose from the menu:
+
+| Option | Action |
+|--------|--------|
+| 1 | Set your age |
+| 2 | Choose your activity level | 
+| 3 | Read your heart rate (manual, single generated, or 10-second live reading) |
+| 4 | Display session summary |
+| 0 | Exit |
+
+Your age must be set before reading your heart rate.
+
+## Project Structure
+| File | Purpose |
+|------|---------|
+| `main..cpp` | Menu and program flow |
+| `person.h/.cpp` | Store the user's age |
+| `activity.h/.cpp` | Store the user's activity level |
+| `reading.h/.cpp` | Takes a manual or simulated reading |
+| `heartrate.h/.cpp` | Validates readings, checks normal ranges, and stores session history |
+| `livereading.h` | Runs the 10-second live reading |
+
+## Limitations and Future Work
+Heart rates are simulated rather than measured. The next step would be connecting a physical sensor to take real readings.
+
