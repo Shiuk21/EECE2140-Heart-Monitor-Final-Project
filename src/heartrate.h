@@ -2,13 +2,13 @@
 #define HEARTRATE_H
 #include <vector>
  
-class heartrate
+class HeartRate
 {
     private:
         int rate;
         std::vector<int> history; //added vector that stores all heart rates recorded in one session -rachel
     public:
-        heartrate();
+        HeartRate();
         bool setRate(int r);
         int getRate() const;
         int getCount() const;

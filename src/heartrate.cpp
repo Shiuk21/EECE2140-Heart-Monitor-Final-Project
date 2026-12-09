@@ -2,14 +2,14 @@
 #include <iostream>
 #include <string>
  
-heartrate::heartrate() //added constructor so that rate isnt garbage value by default -rachel
+HeartRate::HeartRate() //added constructor so that rate isnt garbage value by default -rachel
 {
     rate = 0;
 }
  
 //r is generated in reading class and setrate just checks if user input is within range before 
 //setting the value to rate -rachel
-bool heartrate::setRate(int r)
+bool HeartRate::setRate(int r)
 {
     if (r < 30 || r > 240)
         return false;
@@ -21,17 +21,17 @@ bool heartrate::setRate(int r)
     }
 }
  
-int heartrate::getRate() const
+int HeartRate::getRate() const
 {
     return rate;
 }
  
-int heartrate::getCount() const 
+int HeartRate::getCount() const 
 { 
     return history.size(); 
 }
 
-bool heartrate::isNormal(int age, int activity) const
+bool HeartRate::isNormal(int age, int activity) const
 {
     //Compares to age and current activity
     int low, high;
@@ -107,7 +107,7 @@ bool heartrate::isNormal(int age, int activity) const
     return rate >= low && rate <= high;
 }
  
-double heartrate::getAverage() const //finds average of readings recorded in session
+double HeartRate::getAverage() const //finds average of readings recorded in session
 {
     if (history.size() == 0)
     {
@@ -122,7 +122,7 @@ double heartrate::getAverage() const //finds average of readings recorded in ses
     return static_cast<double>(total) / history.size();
 }
  
-int heartrate::getMin() const
+int HeartRate::getMin() const
 {
     int min = history[0];
     for (size_t i = 1; i < history.size(); i++)
@@ -133,7 +133,7 @@ int heartrate::getMin() const
     return min;
 }
  
-int heartrate::getMax() const
+int HeartRate::getMax() const
 {
     int max = history[0];
     for (size_t i = 1; i < history.size(); i++)
@@ -144,7 +144,7 @@ int heartrate::getMax() const
     return max;
 }
  
-void heartrate::displayHistory() const
+void HeartRate::displayHistory() const
 {
     if (history.empty())
     {
