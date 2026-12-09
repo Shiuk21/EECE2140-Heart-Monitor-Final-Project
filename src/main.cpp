@@ -101,7 +101,7 @@ int main()
     Person p;
     Activity a;
     Reading r;
-    heartrate check;
+    HeartRate check;
 
     cout << "Welcome to the Heart Rate Monitor Program! Press enter to start.";
     cin.get();
@@ -179,7 +179,8 @@ int main()
                     if (liveCount < 10)
                         cout << "Only " << remaining << " reading(s) left in this session, so this will be shorter than 10 seconds." << endl;
 
-                    vector<int> readings = LiveReading(p.getAge(), a.getActivity(), liveCount);
+                    LiveReading reading(p.getAge(), a.getActivity());
+                    vector<int> readings = reading.TenReadings(liveCount);
 
                     for (size_t i = 0; i < readings.size(); i++)
                         check.setRate(readings[i]);
