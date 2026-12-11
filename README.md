@@ -25,6 +25,15 @@ g++ src/*.cpp -o heartmonitor
 - Run a 10-second live reading with warnings for abnormal values
 - View a session summary of all readings, including the minimum and maximum
 
+## Normal Ranges
+These are the normal heart rate ranges for each age group and their activity level
+| Age | Rest | Walking | Working Out |
+|-----|------|---------|-------------|
+| 1-3 | 98-104 bpm | 98-140 bpm | 98-140 bpm |
+| 4-11 | 80-118 bpm | 80-125 bpm | 90-160 bpm |
+| 12-54 | 60-100 bpm | 75-140 bpm | 85-190 bpm |
+| 55+ | 60-100 bpm | 70-112 bpm | 75-112 bpm |
+
 ## Usage
 After starting the program, press Enter, then choose from the menu:
 
