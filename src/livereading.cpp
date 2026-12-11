@@ -12,10 +12,9 @@ LiveReading::LiveReading(int a, int act)
     activity = act;
 }
 
-//set age groups
 std::string LiveReading::AgeGroup() const
 {
-    if (age < 3)  
+    if (age < 3)  //set age groups
         return "toddler";
     else if (age < 12) 
         return "child";
@@ -24,7 +23,7 @@ std::string LiveReading::AgeGroup() const
 }
  
 //low heart rates
-int LiveReading::LowRate() const
+int LiveReading::LowRate() const //get lowest possible heart rate depending on age and activity
 {
     if (age < 3)  
         return 98;
@@ -54,9 +53,9 @@ int LiveReading::LowRate() const
             return 75;
     }
 }
- 
-//high heart rates
-int LiveReading::HighRate() const
+
+
+int LiveReading::HighRate() const //get highest possible heart rate depending on age and activity
 {
     if (age < 3)  
     {
@@ -95,10 +94,10 @@ int LiveReading::HighRate() const
     }
 }
  
-//random bpm generator
+
 int LiveReading::RandomRate(int low, int high)
 {
-    return low + rand() % (high - low + 1);
+    return low + rand() % (high - low + 1); //random bpm generator
 }
  
 //next random rates, staying within a range of 10 from the previous heart rate
@@ -113,18 +112,18 @@ int LiveReading::NextRates(int previous)
         next = previous;
     return next;
 }
- 
-// checks if the heart rate is outside a healthy range, prints error if yes
+
+
 bool LiveReading::CheckHeartRate(int rate) const
 {
-    if (rate < LowRate())
+    if (rate < LowRate()) //prints error if rate less than low rate
     {
         std::cout << "  Warning! Your heart rate is very low! (" << rate << " bpm, normal heart rate for a "
                   << AgeGroup() << " is " << LowRate() << "-" << HighRate()
                   << ")." << std::endl;
         return false;
     }
-    if (rate > HighRate())
+    if (rate > HighRate()) //prints error if rate greater than high rate
     {
         std::cout << "  Warning! Your heart rate is too high! (" << rate << " bpm, normal heart rate for a "
                   << AgeGroup() << " is " << LowRate() << "-" << HighRate()
@@ -134,8 +133,7 @@ bool LiveReading::CheckHeartRate(int rate) const
     return true;
 }
  
- 
-//prints 10 heart rates in 10 seconds, checking each one for if they are in range
+
 std::vector<int> LiveReading::TenReadings(int count) const
 {
     std::vector<int> readings; //empty array { }

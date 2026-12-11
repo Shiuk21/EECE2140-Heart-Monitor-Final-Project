@@ -5,9 +5,9 @@
 #include <string>
 using namespace std;
 
-Reading::Reading() //constructor sets default value to 0
+Reading::Reading()
 {
-    live_reading = 0;
+    live_reading = 0; //constructor sets default value to 0
 }
 
 void Reading::setReading(bool a)
@@ -30,7 +30,7 @@ int Reading::takeReading() const
         cout << "What is your heartrate? "; //ask for input if wants to enter heartrate
         cin >> r;
 
-        if (!cin)
+        if (!cin) //makes sure user enters an integer 
         {
             string badInput;
             cin.clear();

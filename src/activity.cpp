@@ -8,7 +8,7 @@ Activity::Activity()
 
 void Activity::setActivity(int a)
 {
-    activity = a;
+    activity = a; //set value of a to activity
 }
 
 int Activity::getActivity() const

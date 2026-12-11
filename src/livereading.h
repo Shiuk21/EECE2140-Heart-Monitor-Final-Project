@@ -7,29 +7,80 @@
 #include <chrono>
 #include <thread>
 #include <cstdlib>
- 
-//Ella's Class
-/*
-Ages and heart rates:
-- toddler: 0-2 years, bpm: 98-104, changes due to activity
-- child: 3-11 years, bpm: 80-118, changes due to activity
-- adult: 12+ years, bpm: 60-100, changes due to activity
-*/
+
+/**
+ * @class LiveReading
+ * @brief Represents heart rate sensor that collects live readings from user
+ * 
+ * @author Ella Goldman
+ */
 
 class LiveReading
 {
     private:
         int age;
         int activity;
-        static int RandomRate(int low, int high); //random heartrate between low and high
-        static int NextRates(int previous); //next bpm within 10 of previous value
+
+        /**
+         * @brief generates random heart rate between low and high
+         * 
+         * @param low lowest possible heart rate for set age and activity
+         * @param high highest possible hear rate for set age and activity
+         * @return random heart rate 
+         */
+        static int RandomRate(int low, int high);
+
+        /**
+         * @brief generates a new rate value that is within 10 of previous value
+         * 
+         * @param previous the rate that is last generated
+         * @return next rate within 10 of previous
+         */
+        static int NextRates(int previous); 
 
     public:
-        LiveReading(int age, int activity); //constructor
-        std::string AgeGroup() const; //toddler, child, adult
-        int LowRate() const; //lowest rate possible for set age & activity
-        int HighRate() const; //highest rate possible for set age & activity
+        /**
+         * @brief Constructs a live reading with age and activity
+         */
+        LiveReading(int age, int activity);
+
+        /**
+         * @brief determines age group of user depending on their age
+         * 
+         * @return age < 3: toddler, 2 < age < 12: child, age > 11: adult
+         */
+        std::string AgeGroup() const;
+
+        /**
+         * @brief determines lowest rate possible for set age and activity
+         * 
+         * @return lowest rate possible using age and activity values
+         */
+        int LowRate() const;
+
+        /**
+         * @brief determines highest rate possible for set age and activity
+         * 
+         * @return highest rate possible using age and activity values
+         */
+        int HighRate() const;
+
+        /**
+         * @brief checks to see if rate is out of normal range and prints warning if so
+         * 
+         * @param rate heart rate to check
+         * @return false if rate is out of range
+         */
         bool CheckHeartRate(int rate) const; //prints warning and returns false if rate is out of range
+
+        /**
+         * @brief prints 10 readings over 10 seconds, each reading is within 10 of the previous reading
+         * 
+         * @param count number of readings to print (sometimes less than 10)
+         * @return vector of 10 (or fewer) readings 
+         * @note program caps at 50 readings, if TenReadings is called when there isnt space for 10 readings, 
+         *       will print out 'count' number of readings instead.
+         */
         std::vector<int> TenReadings(int count) const; //prints 10 readings over 10 seconds
 };
  
